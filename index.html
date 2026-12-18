@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gallery — Private Photo Archive</title>
+    <meta
+      name="description"
+      content="A 100% local-first, offline-capable private photo vault with on-device EXIF & perceptual hash indexing, local MediaPipe people detection, encrypted browser storage, and zero network egress."
+    />
+    <meta property="og:title" content="Gallery — Private Photo Archive" />
+    <meta
+      property="og:description"
+      content="100% local-first private photo archive. Your photos never leave your device."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#000000" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="Gallery" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+    <script>
+      try {
+        var raw = localStorage.getItem('localvault_view_prefs_v1');
+        var theme = raw ? JSON.parse(raw).theme : 'dark';
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (theme === 'light') {
+          document.documentElement.classList.remove('dark');
+          if (meta) meta.setAttribute('content', '#ffffff');
+        } else {
+          document.documentElement.classList.add('dark');
+          if (meta) meta.setAttribute('content', '#000000');
+        }
+      } catch (e) {}
+    </script>
+  </head>
+  <body
+    class="bg-white text-[#1D1D1F] antialiased transition-colors duration-200 selection:bg-[#007AFF]/20 selection:text-[#1D1D1F] dark:bg-black dark:text-[#F5F5F7] dark:selection:bg-[#0A84FF]/30 dark:selection:text-[#F5F5F7]"
+  >
+    <div id="root">
+      <main
+        style="
+          max-width: 640px;
+          margin: 12vh auto;
+          padding: 24px;
+          font-family: system-ui, -apple-system, sans-serif;
+          line-height: 1.6;
+        "
+      >
+        <h1 style="font-size: 1.5rem; font-weight: 600; margin-bottom: 0.5rem">
+          Gallery — Private Photo Archive
+        </h1>
+        <p style="opacity: 0.8; margin-bottom: 0.75rem">
+          100% local browser photo vault. Photos, thumbnails, EXIF parsing, face detection, and
+          encrypted backups run entirely on your device with zero network upload.
+        </p>
+        <p style="font-size: 0.875rem; opacity: 0.65">Loading local archive…</p>
+      </main>
+    </div>
+
+    <noscript>
+      <div
+        role="alert"
+        style="
+          max-width: 600px;
+          margin: 24px auto;
+          padding: 20px;
+          border-radius: 12px;
+          border: 1px solid #3a3a3c;
+          font-family: system-ui, -apple-system, sans-serif;
+          line-height: 1.5;
+        "
+      >
+        <strong>JavaScript is required to run Gallery</strong>
+        <p style="margin-top: 8px; font-size: 0.9rem">
+          Gallery processes all photos, EXIF metadata, perceptual hashing, Web Crypto encryption,
+          and IndexedDB/OPFS storage strictly on your device. No data ever leaves your browser, so
+          client-side JavaScript must be enabled.
+        </p>
+      </div>
+    </noscript>
+
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

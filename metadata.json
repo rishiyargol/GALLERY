@@ -1,0 +1,6 @@
+{
+  "name": "LocalVault — Darkroom Photo Vault",
+  "description": "A privacy-first, browser-local photography vault and contact sheet with instant filtering, client-side EXIF and dHash analysis, and a darkroom lightbox viewer.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
